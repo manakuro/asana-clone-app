@@ -1,5 +1,7 @@
 import mockdate from 'mockdate';
-import { initialize, mswLoader } from 'msw-storybook-addon';
+import { setupWorker } from 'msw/browser';
+import { HttpNetworkFrame } from 'msw/experimental';
+import addonMsw from 'msw-storybook-addon';
 import { createElement } from 'react';
 import { handlers as mutationHandlers } from '../src/mocks/mutations/handlers';
 import { handlers as queryHandlers } from '../src/mocks/queries/handlers';
@@ -29,30 +31,41 @@ if (typeof window !== 'undefined') {
   });
 }
 
-initialize({
-  quiet: true,
-  onUnhandledRequest: ({ method, url }) => {
-    const parsedUrl = new URL(url);
-    if (parsedUrl.pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp)$/)) {
-      return;
-    }
-    if (
-      parsedUrl.hostname === 'fonts.googleapis.com' ||
-      parsedUrl.hostname === 'fonts.gstatic.com'
-    ) {
-      return;
-    }
-    if (parsedUrl.pathname.includes('virtual:next-image')) {
-      return;
-    }
-    if (parsedUrl.pathname.startsWith('/src/')) {
-      return;
-    }
-    console.warn(`[MSW] Unhandled ${method} request to ${url}`);
-  },
-});
-
 const preview = {
+  addOns: [
+    addonMsw(async () => {
+      const worker = setupWorker();
+      await worker.start({
+        quiet: true,
+        onUnhandledFrame: (frame) => {
+          if (frame instanceof HttpNetworkFrame) {
+            const url = frame.data.request.url;
+            const method = frame.data.request.method;
+            const parsedUrl = new URL(url);
+            if (
+              parsedUrl.pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp)$/)
+            ) {
+              return;
+            }
+            if (
+              parsedUrl.hostname === 'fonts.googleapis.com' ||
+              parsedUrl.hostname === 'fonts.gstatic.com'
+            ) {
+              return;
+            }
+            if (parsedUrl.pathname.includes('virtual:next-image')) {
+              return;
+            }
+            if (parsedUrl.pathname.startsWith('/src/')) {
+              return;
+            }
+            console.warn(`[MSW] Unhandled ${method} request to ${url}`);
+          }
+        },
+      });
+      return worker;
+    }),
+  ],
   parameters: {
     controls: {
       matchers: {
@@ -76,7 +89,6 @@ const preview = {
       test: 'todo',
     },
   },
-  loaders: [mswLoader],
   decorators: [
     (Story: any, { parameters }: any) => {
       const date = parameters.mockDate ?? '2022-11-29T09:16:39+09:00';
