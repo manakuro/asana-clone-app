@@ -13,6 +13,7 @@ const config: StorybookConfig = {
     getAbsolutePath('@storybook/addon-docs'),
     getAbsolutePath('@storybook/addon-a11y'),
     getAbsolutePath('@storybook/addon-vitest'),
+    getAbsolutePath('msw-storybook-addon'),
   ],
   async viteFinal(viteConfig) {
     viteConfig.resolve = viteConfig.resolve ?? {};

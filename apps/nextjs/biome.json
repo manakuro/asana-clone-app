@@ -4,7 +4,6 @@
   "files": {
     "ignoreUnknown": false,
     "includes": [
-      "**",
       "!**/node_modules/",
       "!**/dist/",
       "!**/src/graphql/documents/index.ts",
@@ -12,7 +11,8 @@
       "!**/src/graphql/types/index.ts",
       "!**/src/graphql/types/index.mock.ts",
       "!**/src/graphql/__schema__.graphql",
-      "!next-env.d.ts"
+      "!next-env.d.ts",
+      "!public/mockServiceWorker.js"
     ]
   },
   "linter": {

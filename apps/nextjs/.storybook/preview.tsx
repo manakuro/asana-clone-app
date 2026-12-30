@@ -1,7 +1,7 @@
 import mockdate from 'mockdate';
 import { setupWorker } from 'msw/browser';
 import { HttpNetworkFrame } from 'msw/experimental';
-import addonMsw from 'msw-storybook-addon';
+import { mswLoader } from 'msw-storybook-addon/csf3';
 import { createElement } from 'react';
 import { handlers as mutationHandlers } from '../src/mocks/mutations/handlers';
 import { handlers as queryHandlers } from '../src/mocks/queries/handlers';
@@ -32,11 +32,10 @@ if (typeof window !== 'undefined') {
 }
 
 const preview = {
-  addOns: [
-    addonMsw(async () => {
-      const worker = setupWorker();
+  loaders: [
+    mswLoader(async () => {
+      const worker = setupWorker(...queryHandlers, ...mutationHandlers);
       await worker.start({
-        quiet: true,
         onUnhandledFrame: (frame) => {
           if (frame instanceof HttpNetworkFrame) {
             const url = frame.data.request.url;
@@ -77,11 +76,6 @@ const preview = {
     nextjs: {
       appDirectory: true,
     },
-
-    msw: {
-      handlers: [...queryHandlers, ...mutationHandlers],
-    },
-
     a11y: {
       // 'todo' - show a11y violations in the test UI only
       // 'error' - fail CI on a11y violations
