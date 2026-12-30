@@ -33,9 +33,7 @@ const MESSAGES_INDEX = 'messages' as const;
 const CALENDAR_INDEX = 'calendar' as const;
 
 type Index =
-  | typeof OVERVIEW_INDEX
-  | typeof MESSAGES_INDEX
-  | typeof CALENDAR_INDEX;
+  typeof OVERVIEW_INDEX | typeof MESSAGES_INDEX | typeof CALENDAR_INDEX;
 
 const mapURLtoTabIndex = ({ pathname }: { pathname: string | null }): Index => {
   if (isWorkspacesOverviewURL(pathname)) return OVERVIEW_INDEX;

@@ -20,6 +20,7 @@ export function createContext<
   Props extends object,
 >(useValue: (props: Props) => ContextProps, contextName: string) {
   const RNContext = createContextRN<ContextProps>({} as ContextProps);
+  // biome-ignore lint/correctness/noComponentHookFactories: used for factory functions
   const useContext = () => {
     const context = useContextRN(RNContext);
     if (!Object.keys(context).length) {
@@ -29,12 +30,15 @@ export function createContext<
     return context;
   };
 
+  // biome-ignore lint/correctness/noComponentHookFactories: used for factory functions
   const Component = memo<PropsWithChildren<Props & ContextProps>>(
+    // biome-ignore lint/correctness/noComponentHookFactories: used for factory functions
     function Component({ children, ...rest }) {
       return <RNContext value={rest as ContextProps}>{children}</RNContext>;
     },
   );
 
+  // biome-ignore lint/correctness/noComponentHookFactories: used for factory functions
   const Context = memo<PropsWithChildren<Props>>(function Context(props) {
     return <Component {...props} {...useValue(props)} />;
   });

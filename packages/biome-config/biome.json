@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.3.8/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.12/schema.json",
   "vcs": { "enabled": false, "clientKind": "git", "useIgnoreFile": false },
   "files": {
     "ignoreUnknown": false,
@@ -10,22 +10,7 @@
     "indentStyle": "space"
   },
   "assist": { "actions": { "source": { "organizeImports": "on" } } },
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "recommended": true,
-      "correctness": {
-        "noUnusedImports": {
-          "fix": "safe",
-          "level": "error"
-        },
-        "useExhaustiveDependencies": {
-          "fix": "safe",
-          "level": "error"
-        }
-      }
-    }
-  },
+  "linter": { "enabled": true, "rules": { "preset": "recommended" } },
   "javascript": {
     "formatter": {
       "trailingCommas": "all",
