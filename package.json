@@ -7,7 +7,7 @@
     "npm": "please use pnpm",
     "yarn": "please use pnpm"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "cz": "cz",
     "dev": "turbo run dev",
