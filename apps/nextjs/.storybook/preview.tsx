@@ -36,6 +36,7 @@ const preview = {
     mswLoader(async () => {
       const worker = setupWorker(...queryHandlers, ...mutationHandlers);
       await worker.start({
+        quiet: true,
         onUnhandledFrame: (frame) => {
           if (frame instanceof HttpNetworkFrame) {
             const url = frame.data.request.url;
