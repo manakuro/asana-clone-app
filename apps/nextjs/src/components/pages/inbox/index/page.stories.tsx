@@ -1,16 +1,13 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { LayoutDefault } from '@/components/ui/layout';
+import preview from '../../../../../.storybook/preview';
 import { Page } from './page';
 import { Task } from './task';
 
-const meta = {
+const meta = preview.meta({
   title: 'Pages/Inbox',
   component: Page,
   parameters: {
     layout: 'fullscreen',
-    nextjs: {
-      appDirectory: true,
-    },
   },
   decorators: [
     (Story) => (
@@ -19,12 +16,9 @@ const meta = {
       </LayoutDefault>
     ),
   ],
-} satisfies Meta<typeof Page>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
-
-export const Default: Story = {
+export const Default = meta.story({
   parameters: {
     nextjs: {
       appDirectory: true,
@@ -36,4 +30,4 @@ export const Default: Story = {
     },
   },
   render: () => <Page task={<Task taskId="0BA01GK0BWB1Z78B3A3PK795SFJW9" />} />,
-};
+});

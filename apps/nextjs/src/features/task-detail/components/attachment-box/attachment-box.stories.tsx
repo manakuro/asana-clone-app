@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import type React from 'react';
 import { Container } from '@/storybook/decorators/container';
+import preview from '../../../../../.storybook/preview';
 import { Component } from './component';
 
 type Props = React.ComponentProps<typeof Component>;
 
-const meta: Meta<typeof Component> = {
+const meta = preview.meta({
   title: 'Features/molecules/AttachmentBox',
   component: Component,
   parameters: {
@@ -18,10 +18,7 @@ const meta: Meta<typeof Component> = {
       </Container>
     ),
   ],
-};
-
-export default meta;
-type Story = StoryObj<typeof meta>;
+});
 
 function props(options?: Partial<Props>): Props {
   return {
@@ -34,6 +31,6 @@ function props(options?: Partial<Props>): Props {
   };
 }
 
-export const PDF: Story = {
+export const PDF = meta.story({
   args: props(),
-};
+});

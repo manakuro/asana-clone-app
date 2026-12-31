@@ -1,7 +1,10 @@
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
+import { definePreview } from '@storybook/nextjs-vite';
 import mockdate from 'mockdate';
 import { setupWorker } from 'msw/browser';
 import { HttpNetworkFrame } from 'msw/experimental';
-import { mswLoader } from 'msw-storybook-addon/csf3';
+import addonMsw from 'msw-storybook-addon';
 import { createElement } from 'react';
 import { handlers as mutationHandlers } from '../src/mocks/mutations/handlers';
 import { handlers as queryHandlers } from '../src/mocks/queries/handlers';
@@ -31,9 +34,11 @@ if (typeof window !== 'undefined') {
   });
 }
 
-const preview = {
-  loaders: [
-    mswLoader(async () => {
+export default definePreview({
+  addons: [
+    addonDocs(),
+    addonA11y(),
+    addonMsw(async () => {
       const worker = setupWorker(...queryHandlers, ...mutationHandlers);
       await worker.start({
         quiet: true,
@@ -73,17 +78,14 @@ const preview = {
         date: /Date$/,
       },
     },
-
     nextjs: {
       appDirectory: true,
     },
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
       test: 'todo',
     },
   },
+
   decorators: [
     (Story: any, { parameters }: any) => {
       const date = parameters.mockDate ?? '2022-11-29T09:16:39+09:00';
@@ -94,6 +96,4 @@ const preview = {
     },
     (Story: any) => createElement(Provider, null, createElement(Story)),
   ],
-};
-
-export default preview;
+});
