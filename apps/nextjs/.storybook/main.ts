@@ -5,15 +5,12 @@ import { defineMain } from '@storybook/nextjs-vite/node';
 export default defineMain({
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
   staticDirs: ['../public'],
-  framework: {
-    name: getAbsolutePath('@storybook/nextjs-vite'),
-    options: {},
-  },
+  framework: '@storybook/nextjs-vite',
   addons: [
-    getAbsolutePath('@storybook/addon-docs'),
-    getAbsolutePath('@storybook/addon-a11y'),
-    getAbsolutePath('@storybook/addon-vitest'),
-    getAbsolutePath('msw-storybook-addon'),
+    '@storybook/addon-docs',
+    '@storybook/addon-a11y',
+    '@storybook/addon-vitest',
+    'msw-storybook-addon',
   ],
   async viteFinal(viteConfig) {
     viteConfig.resolve = viteConfig.resolve ?? {};
@@ -27,7 +24,3 @@ export default defineMain({
     return viteConfig;
   },
 });
-
-function getAbsolutePath(value: string): any {
-  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
-}
