@@ -3,7 +3,6 @@ import { fileURLToPath } from 'node:url';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import react from '@vitejs/plugin-react';
 import { playwright } from '@vitest/browser-playwright';
-import { msw } from 'msw/vite';
 import { defineConfig } from 'vitest/config';
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -20,7 +19,7 @@ const dirname = path.dirname(fileURLToPath(import.meta.url));
 // - integration → MSW-mocked API + multi-component flow; test fails? tell the engineer.
 // - storybook   → each visual state (loading/error/empty/success) + a11y; test fails? tell the designer.
 export default defineConfig({
-  plugins: [react(), msw()],
+  plugins: [react()],
   resolve: {
     tsconfigPaths: true,
   },
