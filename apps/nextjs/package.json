@@ -26,10 +26,10 @@
     "codegen": "graphql-codegen --config codegen.ts",
     "codegen:watch": "graphql-codegen --config codegen.ts --watch",
     "codegen:ci": "graphql-codegen --config codegen.ts",
-    "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build",
-    "chromatic": "chromatic",
-    "chromatic:local": "env-cmd -f ./.env.local chromatic",
+    "storybook": "env-cmd -f ./.env.test storybook dev -p 6006",
+    "build-storybook": "env-cmd -f ./.env.test storybook build",
+    "chromatic": "env-cmd -f ./.env.test chromatic",
+    "chromatic:local": "env-cmd -f ./.env.test chromatic",
     "chakra:typegen": "npx @chakra-ui/cli typegen src/lib/chakra-ui/theme.ts"
   },
   "dependencies": {

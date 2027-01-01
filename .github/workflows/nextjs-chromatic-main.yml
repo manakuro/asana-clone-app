@@ -25,6 +25,3 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           autoAcceptChanges: true
           workingDir: apps/nextjs
-        env:
-          NEXT_PUBLIC_API_URL: https://example.com/api/graphql
-          NEXT_PUBLIC_API_SUBSCRIPTION_URL: ws://example/api/subscription

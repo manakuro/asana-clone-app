@@ -26,9 +26,6 @@ jobs:
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
           exitZeroOnChanges: true
           workingDir: apps/nextjs
-        env:
-          NEXT_PUBLIC_API_URL: https://example.com/api/graphql
-          NEXT_PUBLIC_API_SUBSCRIPTION_URL: ws://example/api/subscription
       - name: Remove unnecessary path for Chromatic link
         id: storybook-url
         run: echo "::set-output name=value::${STORYBOOK_URL//\/iframe.html/}"
