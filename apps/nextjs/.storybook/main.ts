@@ -1,6 +1,7 @@
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineMain } from '@storybook/nextjs-vite/node';
+import { msw } from 'msw/vite';
 
 export default defineMain({
   stories: ['../src/**/*.stories.@(js|jsx|ts|tsx)'],
@@ -21,6 +22,7 @@ export default defineMain({
         './mocks/react-player.tsx',
       ),
     };
+    viteConfig.plugins?.push(msw({ mode: 'worker-only' }));
     return viteConfig;
   },
 });
