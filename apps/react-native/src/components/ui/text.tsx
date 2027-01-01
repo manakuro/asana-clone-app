@@ -8,12 +8,7 @@ import { useThemed } from '@/theme/themed';
 import { FontSize } from '@/theme/tokens/_deprecated_tokens';
 
 type TextVariant =
-  | 'body'
-  | 'title'
-  | 'subtitle'
-  | 'caption'
-  | 'heading'
-  | 'link';
+  'body' | 'title' | 'subtitle' | 'caption' | 'heading' | 'link';
 
 interface TextProps extends RNTextProps {
   /**

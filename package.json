@@ -7,7 +7,7 @@
     "npm": "please use pnpm",
     "yarn": "please use pnpm"
   },
-  "packageManager": "pnpm@12.21.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "cz": "cz",
     "dev": "turbo run dev",
@@ -21,12 +21,10 @@
     "secretlint": "git ls-files -z | xargs -0 secretlint --maskSecrets --no-glob"
   },
   "devDependencies": {
-    "@secretlint/secretlint-rule-pattern": "13.1.0",
-    "@secretlint/secretlint-rule-preset-recommend": "13.1.0",
     "commitizen": "4.3.2",
     "cz-conventional-changelog": "3.3.0",
     "lefthook": "2.1.10",
-    "secretlint": "13.1.0",
+    "secretlint": "15.5.0",
     "turbo": "2.10.5"
   },
   "config": {

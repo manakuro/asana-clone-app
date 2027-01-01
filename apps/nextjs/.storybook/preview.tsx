@@ -1,5 +1,10 @@
+import addonA11y from '@storybook/addon-a11y';
+import addonDocs from '@storybook/addon-docs';
+import { definePreview } from '@storybook/nextjs-vite';
 import mockdate from 'mockdate';
-import { initialize, mswLoader } from 'msw-storybook-addon';
+import { setupWorker } from 'msw/browser';
+import { HttpNetworkFrame } from 'msw/experimental';
+import addonMsw from 'msw-storybook-addon';
 import { createElement } from 'react';
 import { handlers as mutationHandlers } from '../src/mocks/mutations/handlers';
 import { handlers as queryHandlers } from '../src/mocks/queries/handlers';
@@ -29,30 +34,43 @@ if (typeof window !== 'undefined') {
   });
 }
 
-initialize({
-  quiet: true,
-  onUnhandledRequest: ({ method, url }) => {
-    const parsedUrl = new URL(url);
-    if (parsedUrl.pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp)$/)) {
-      return;
-    }
-    if (
-      parsedUrl.hostname === 'fonts.googleapis.com' ||
-      parsedUrl.hostname === 'fonts.gstatic.com'
-    ) {
-      return;
-    }
-    if (parsedUrl.pathname.includes('virtual:next-image')) {
-      return;
-    }
-    if (parsedUrl.pathname.startsWith('/src/')) {
-      return;
-    }
-    console.warn(`[MSW] Unhandled ${method} request to ${url}`);
-  },
-});
-
-const preview = {
+export default definePreview({
+  addons: [
+    addonDocs(),
+    addonA11y(),
+    addonMsw(async () => {
+      const worker = setupWorker(...queryHandlers, ...mutationHandlers);
+      await worker.start({
+        quiet: true,
+        onUnhandledFrame: (frame) => {
+          if (frame instanceof HttpNetworkFrame) {
+            const url = frame.data.request.url;
+            const method = frame.data.request.method;
+            const parsedUrl = new URL(url);
+            if (
+              parsedUrl.pathname.match(/\.(png|jpg|jpeg|gif|svg|ico|webp)$/)
+            ) {
+              return;
+            }
+            if (
+              parsedUrl.hostname === 'fonts.googleapis.com' ||
+              parsedUrl.hostname === 'fonts.gstatic.com'
+            ) {
+              return;
+            }
+            if (parsedUrl.pathname.includes('virtual:next-image')) {
+              return;
+            }
+            if (parsedUrl.pathname.startsWith('/src/')) {
+              return;
+            }
+            console.warn(`[MSW] Unhandled ${method} request to ${url}`);
+          }
+        },
+      });
+      return worker;
+    }),
+  ],
   parameters: {
     controls: {
       matchers: {
@@ -60,23 +78,14 @@ const preview = {
         date: /Date$/,
       },
     },
-
     nextjs: {
       appDirectory: true,
     },
-
-    msw: {
-      handlers: [...queryHandlers, ...mutationHandlers],
-    },
-
     a11y: {
-      // 'todo' - show a11y violations in the test UI only
-      // 'error' - fail CI on a11y violations
-      // 'off' - skip a11y checks entirely
       test: 'todo',
     },
   },
-  loaders: [mswLoader],
+
   decorators: [
     (Story: any, { parameters }: any) => {
       const date = parameters.mockDate ?? '2022-11-29T09:16:39+09:00';
@@ -87,6 +96,4 @@ const preview = {
     },
     (Story: any) => createElement(Provider, null, createElement(Story)),
   ],
-};
-
-export default preview;
+});

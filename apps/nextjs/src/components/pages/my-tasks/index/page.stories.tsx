@@ -1,19 +1,12 @@
-import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { LayoutDefault } from '@/components/ui/layout';
+import preview from '../../../../../.storybook/preview';
 import { Page } from './page';
 
-const meta = {
+const meta = preview.meta({
   title: 'Pages/MyTasks',
   component: Page,
   parameters: {
     layout: 'fullscreen',
-    nextjs: {
-      appDirectory: true,
-      navigation: {
-        pathname: '/my_tasks',
-        searchParams: {},
-      },
-    },
   },
   decorators: [
     (Story) => (
@@ -22,14 +15,20 @@ const meta = {
       </LayoutDefault>
     ),
   ],
-} satisfies Meta<typeof Page>;
+});
 
-export default meta;
-type Story = StoryObj<typeof meta>;
+export const List = meta.story({
+  parameters: {
+    nextjs: {
+      appDirectory: true,
+      navigation: {
+        pathname: '/my_tasks',
+      },
+    },
+  },
+});
 
-export const List: Story = {};
-
-export const Detail: Story = {
+export const Detail = meta.story({
   parameters: {
     nextjs: {
       appDirectory: true,
@@ -40,9 +39,9 @@ export const Detail: Story = {
       },
     },
   },
-};
+});
 
-export const Board: Story = {
+export const Board = meta.story({
   parameters: {
     nextjs: {
       appDirectory: true,
@@ -52,9 +51,9 @@ export const Board: Story = {
       },
     },
   },
-};
+});
 
-export const Calendar: Story = {
+export const Calendar = meta.story({
   parameters: {
     nextjs: {
       appDirectory: true,
@@ -64,9 +63,9 @@ export const Calendar: Story = {
       },
     },
   },
-};
+});
 
-export const Files: Story = {
+export const Files = meta.story({
   parameters: {
     nextjs: {
       appDirectory: true,
@@ -76,4 +75,4 @@ export const Files: Story = {
       },
     },
   },
-};
+});
